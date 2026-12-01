@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatter — Real-Time Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════ ONBOARDING SCREEN ═══════════════════ -->
+  <div id="onboarding" class="onboarding-overlay">
+    <div class="onboarding-card">
+      <div class="onboarding-logo">
+        <span class="logo-icon">💬</span>
+        <h1>Chatter</h1>
+        <p class="logo-tagline">Real conversations, real time.</p>
+      </div>
+
+      <div class="avatar-picker">
+        <p class="avatar-label">Pick your vibe</p>
+        <div class="avatar-grid" id="avatarGrid">
+          <button class="avatar-btn selected" data-emoji="😎">😎</button>
+          <button class="avatar-btn" data-emoji="🦄">🦄</button>
+          <button class="avatar-btn" data-emoji="🔥">🔥</button>
+          <button class="avatar-btn" data-emoji="🚀">🚀</button>
+          <button class="avatar-btn" data-emoji="🎸">🎸</button>
+          <button class="avatar-btn" data-emoji="🌊">🌊</button>
+          <button class="avatar-btn" data-emoji="⚡">⚡</button>
+          <button class="avatar-btn" data-emoji="🎯">🎯</button>
+          <button class="avatar-btn" data-emoji="🧊">🧊</button>
+          <button class="avatar-btn" data-emoji="🎭">🎭</button>
+          <button class="avatar-btn" data-emoji="🌙">🌙</button>
+          <button class="avatar-btn" data-emoji="🦊">🦊</button>
+        </div>
+      </div>
+
+      <div class="name-input-group">
+        <input
+          type="text"
+          id="usernameInput"
+          class="name-input"
+          placeholder="Your name..."
+          maxlength="30"
+          autocomplete="off"
+        />
+        <button id="joinBtn" class="join-btn">
+          <span>Join Chat</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+      <p class="name-hint" id="nameHint"></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ MAIN APP ═══════════════════ -->
+  <div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="app-logo">
+          <span>💬</span>
+          <span class="app-name">Chatter</span>
+        </div>
+        <div class="user-count-badge">
+          <span class="pulse-dot"></span>
+          <span id="userCount">0</span> online
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-section-title">Online Now</h3>
+        <div id="usersList" class="users-list"></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3 class="sidebar-section-title">Notifications</h3>
+        <div id="notificationPanel" class="notification-panel">
+          <p class="empty-state-text">No events yet</p>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="my-profile">
+          <div class="my-avatar" id="myAvatar"></div>
+          <span class="my-name" id="myName"></span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT AREA -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <button class="sidebar-toggle" id="sidebarToggle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="chat-header-info">
+          <h2># general</h2>
+          <p id="headerUserCount"><span class="pulse-dot"></span><span id="headerCount">0</span> people chatting</p>
+        </div>
+      </header>
+
+      <div class="messages-container" id="messagesContainer">
+        <div class="chat-welcome">
+          <span class="welcome-icon">👋</span>
+          <p>Be the first to say hello!</p>
+        </div>
+      </div>
+
+      <div class="typing-zone" id="typingZone"></div>
+
+      <div class="message-input-area">
+        <div class="input-wrapper">
+          <textarea
+            id="messageInput"
+            class="message-input"
+            placeholder="Type a message..."
+            rows="1"
+            maxlength="1000"
+          ></textarea>
+          <button id="sendBtn" class="send-btn" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+        <p class="char-count" id="charCount">0 / 1000</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
