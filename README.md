@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 💬 Chatter — Real-Time Chat Application
 
 A full-stack real-time chat app built with **Node.js**, **Express.js**, **Socket.IO**, and **MongoDB**.
@@ -105,3 +106,7 @@ http://localhost:3000
 - Messages are limited to 1000 characters.
 - Usernames are limited to 30 characters.
 - Chat history loads the last 50 messages.
+=======
+# Chatter-Application-
+this is a basic realtime chat application 
+>>>>>>> da4f45aef37c8d77c76e910819c249e9890f5360
